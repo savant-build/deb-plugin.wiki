@@ -40,8 +40,8 @@ This method defines a FileSet that specifies the configuration files for the pac
 | mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
 | userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
 | groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
-| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.  | List<Pattern>/List<String> | false |
-| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List<Pattern>/List<String> | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.  | List\<Pattern>/List\<String> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern>/List\<String> | false |
 
 Here is an example of using this method:
 
