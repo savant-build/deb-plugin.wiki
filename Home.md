@@ -15,11 +15,11 @@ The **build** method on the plugin allows you to build Debian package files. The
 | depends | The list of dependent packages | String | false |
 | enhances The package(s) this package enhances | String | false |
 | homepage | The homepage for the package | String | false |
-| postInst | The location of the postInst script for the package | String/Path | false |
-| postRm | The location of the postRm script for the package | String/Path | false |
+| postInst | The location of the postInst script for the package | String or Path | false |
+| postRm | The location of the postRm script for the package | String or Path | false |
 | preDepends | The list of pre-dependencies for the package | String | false |
-| preInst | The location of the preInst script for the package | String/Path | false |
-| preRm | The location of the preRm script for the package | String/Path | false |
+| preInst | The location of the preInst script for the package | String or Path | false |
+| preRm | The location of the preRm script for the package | String or Path | false |
 | priority | The priority of the package | String | false |
 | provides | The features this package provides | String | false |
 | recommends | The list of packages this package recommends | String | false |
@@ -35,13 +35,13 @@ This method defines a FileSet that specifies the configuration files for the pac
 
 | name | description | type | required |
 | ---- | ----------- | ---- | -------- |
-| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String/Path | true |
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String or Path | true |
 | prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
 | mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
 | userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
 | groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
-| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.  | List\<Pattern> List\<String> | false |
-| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> List\<String> | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.  | List\<Pattern> or List\<String> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> or List\<String> | false |
 
 Here is an example of using this method:
 
@@ -98,13 +98,13 @@ maintainer(name: "Brian Pontarelli", email: "brian@inversoft.com")
 
 This method defines a FileSet that contains the main files of the Debian Package. It takes these parameters:
 
-| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String/Path | true |
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String or Path | true |
 | prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
 | mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
 | userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
 | groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
-| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<Pattern> List\<String> | false |
-| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> List\<String> | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | List\<Pattern> or List\<String> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List\<Pattern> or List\<String> | false |
 
 Here is an example of using this method:
 
