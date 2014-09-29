@@ -6,29 +6,26 @@ The Savant Debian Package Management Plugin provides the ability to build Debian
 
 The **build** method on the plugin allows you to build Debian package files. There are a number of parameters you pass to this method and also a number of closure methods that you can call to control how the Debian package is built. Here are the parameters:
 
-## Required Parameters
-
-* to - (required) The output directory for the .deb file
-* package - (required) The name of the package
-
-## Option Parameters
-
-* architecture - The architecture for the package. Default to **all**
-* conflicts - The package(s) this package conflicts with
-* depends - The list of dependent packages
-* enhances The package(s) this package enhances
-* homepage - The homepage for the package
-* postInst - The location of the postInst script for the package
-* postRm - The location of the postRm script for the package
-* preDepends - The list of pre-dependencies for the package
-* preInst - The location of the preInst script for the package
-* preRm - The location of the preRm script for the package
-* priority - The priority of the package
-* provides - The features this package provides
-* recommends - The list of packages this package recommends
-* replaces - The package(s) this package replaces
-* section - The section of the package
-* suggests - The package(s) this package suggests
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| to | The output directory for the .deb file | String | true |
+| package | The name of the package | String | true |
+| architecture | The architecture for the package. Default to **all** | String | false |
+| conflicts | The package(s) this package conflicts with | String | false |
+| depends | The list of dependent packages | String | false |
+| enhances The package(s) this package enhances | String | false |
+| homepage | The homepage for the package | String | false |
+| postInst | The location of the postInst script for the package | String/Path | false |
+| postRm | The location of the postRm script for the package | String/Path | false |
+| preDepends | The list of pre-dependencies for the package | String | false |
+| preInst | The location of the preInst script for the package | String/Path | false |
+| preRm | The location of the preRm script for the package | String/Path | false |
+| priority | The priority of the package | String | false |
+| provides | The features this package provides | String | false |
+| recommends | The list of packages this package recommends | String | false |
+| replaces | The package(s) this package replaces | String | false |
+| section | The section of the package | String | false |
+| suggests | The package(s) this package suggests | String | false |
 
 For more information on these parameters, consult the Debian package documentation here: https://www.debian.org/doc/manuals/debian-faq/ch-pkg_basics.en.html
 
@@ -36,13 +33,15 @@ For more information on these parameters, consult the Debian package documentati
 
 This method defines a FileSet that specifies the configuration files for the package. It takes these parameters:
 
-* dir - (required) The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory.
-* prefix - (optional) The prefix for the files in the FileSet when they are added to the package.
-* mode - (optional) The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system.
-* userName - (optional) The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system.
-* groupName - (optional) The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system.
-* includePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.
-* excludePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String/Path | true |
+| prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
+| mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
+| userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
+| groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.  | List<Pattern>/List<String> | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | List<Pattern>/List<String> | false |
 
 Here is an example of using this method:
 
@@ -54,8 +53,10 @@ confFileSet(dir: "src/scripts", prefix: "etc/init.d", mode: 0x744, userName: "ro
 
 This method sets the description of the package. It takes these parameters:
 
-* synopsis - The synopsis of the package
-* extended - The extended description of the package
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| synopsis | The synopsis of the package | String | true |
+| extended | The extended description of the package | String | true |
 
 Here is an example of using this method:
 
@@ -67,10 +68,12 @@ description(synopsis: "Short description", extended: "Long description of the pa
 
 This method includes an empty directory in the Debian package. It takes these parameters:
 
-* name - (required) The name of the directory as it will exist in the package.
-* mode - (optional) The Unix file mode for the directory in the package. This must be a Unix hex mask like **0x744**.
-* userName - (optional) The user name for the directory in the package.
-* groupName - (optional) The group name to the directory in the package.
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
+| name | The name of the directory as it will exist in the package. | String | true |
+| mode | The Unix file mode for the directory in the package. This must be a Unix hex mask like **0x744**. | Hex | false |
+| userName | The user name for the directory in the package. | String | false |
+| groupName | The group name to the directory in the package. | String | false |
 
 Here is an example of using this method:
 
@@ -82,8 +85,8 @@ directory(name: "usr/local/logs", mode: 0x744, userName: "root", groupName: "roo
 
 This method defines the maintainer of the package. It takes these parameters:
 
-* name - (optional) The name of the company or person that maintains the package.
-* email - (optional) The email of the company or person that maintains the package.
+| name | The name of the company or person that maintains the package. | String | false |
+| email | The email of the company or person that maintains the package. | String | false |
 
 Here is an example of using this method:
 
@@ -95,13 +98,13 @@ maintainer(name: "Brian Pontarelli", email: "brian@inversoft.com")
 
 This method defines a FileSet that contains the main files of the Debian Package. It takes these parameters:
 
-* dir - (required) The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory.
-* prefix - (optional) The prefix for the files in the FileSet when they are added to the package.
-* mode - (optional) The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system.
-* userName - (optional) The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system.
-* groupName - (optional) The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system.
-* includePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included.
-* excludePatterns - (optional) A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded.
+| dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String/Path | true |
+| prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
+| mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
+| userName | The user name to use for the files in the FileSet. Defaults to the user name of the files on the local file system. | String | false |
+| groupName | The group name to use for the files in the FileSet. Defaults to the group of the files on the local file system. | String | false |
+| includePatterns | A list of regular expressions that reduce the files included in the FileSet. Only files that match the regular expression are included. | String | false |
+| excludePatterns | A list of regular expressions that reduce the files included in the FileSet. Files that match the regular expression are excluded. | String | false |
 
 Here is an example of using this method:
 
@@ -113,8 +116,8 @@ tarFileSet(dir: "build/classes/main", prefix: "usr/local/my-cool-package", mode:
 
 This method defines the version of the package. It takes these parameters:
 
-* upstream - (required) The upstream version of the package.
-* debian - (required) The Debian version of the package.
+| upstream | The upstream version of the package. | String | true |
+| debian | The Debian version of the package. | String | true |
 
 Here is an example of using this method:
 
