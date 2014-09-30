@@ -29,9 +29,9 @@ The **build** method on the plugin allows you to build Debian package files. The
 
 For more information on these parameters, consult the Debian package documentation here: https://www.debian.org/doc/manuals/debian-faq/ch-pkg_basics.en.html
 
-## confFileSet
+## Configuration Files
 
-This method defines a FileSet that specifies the configuration files for the package. It takes these parameters:
+The **configuration** method defines a FileSet that specifies the configuration files for the package. It takes these parameters:
 
 | name | description | type | required |
 | ---- | ----------- | ---- | -------- |
@@ -49,9 +49,9 @@ Here is an example of using this method:
 confFileSet(dir: "src/scripts", prefix: "etc/init.d", mode: 0x744, userName: "root", groupName: "root", includePatterns: [~/.+\.sh/], excludePatterns: [~/do-not-ship\.sh/])
 ```
 
-## description
+## Description
 
-This method sets the description of the package. It takes these parameters:
+The **description** method sets the description of the package. It takes these parameters:
 
 | name | description | type | required |
 | ---- | ----------- | ---- | -------- |
@@ -64,9 +64,9 @@ Here is an example of using this method:
 description(synopsis: "Short description", extended: "Long description of the package")
 ```
 
-### directory
+## Directories
 
-This method includes an empty directory in the Debian package. It takes these parameters:
+The **directory** method includes an empty directory in the Debian package. It takes these parameters:
 
 | name | description | type | required |
 | ---- | ----------- | ---- | -------- |
@@ -81,10 +81,12 @@ Here is an example of using this method:
 directory(name: "usr/local/logs", mode: 0x744, userName: "root", groupName: "root")
 ```
 
-### maintainer
+## Maintainer
 
-This method defines the maintainer of the package. It takes these parameters:
+The **maintainer** method defines the maintainer of the package. It takes these parameters:
 
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
 | name | The name of the company or person that maintains the package. | String | false |
 | email | The email of the company or person that maintains the package. | String | false |
 
@@ -94,10 +96,12 @@ Here is an example of using this method:
 maintainer(name: "Brian Pontarelli", email: "brian@inversoft.com")
 ```
 
-### tarFileSet
+## Main Files
 
-This method defines a FileSet that contains the main files of the Debian Package. It takes these parameters:
+The **tarFileSet** method defines a FileSet that contains the main files of the Debian Package. It takes these parameters:
 
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
 | dir | The directory on the local file system that is the base of the FileSet. The files in the FileSet are loaded from this directory. | String or Path | true |
 | prefix | The prefix for the files in the FileSet when they are added to the package. | String | false |
 | mode | The Unix file mode for the files in the FileSet. This must be a Unix hex mask like **0x744**. This defaults to the mode of the files on the local file system. | Hex | false |
@@ -112,10 +116,12 @@ Here is an example of using this method:
 tarFileSet(dir: "build/classes/main", prefix: "usr/local/my-cool-package", mode: 0x744, userName: "root", groupName: "root", includePatterns: [~/.+\.class/], excludePatterns: [~/.+do-not-ship\.class/])
 ```
 
-### version
+## Version
 
-This method defines the version of the package. It takes these parameters:
+The **version** method defines the version of the package. It takes these parameters:
 
+| name | description | type | required |
+| ---- | ----------- | ---- | -------- |
 | upstream | The upstream version of the package. | String | true |
 | debian | The Debian version of the package. | String | true |
 
