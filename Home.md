@@ -1,8 +1,10 @@
+# Debian Package Plugin
+
 The Savant Debian Package Management Plugin provides the ability to build Debian package files (.deb). The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-deb-plugin/index.html) for more information.
 
 **LATEST VERSION: 0.2.0**
 
-# Building a Debian Package
+## Building a Debian Package
 
 The **build** method on the plugin allows you to build Debian package files. There are a number of parameters you pass to this method and also a number of closure methods that you can call to control how the Debian package is built. Here are the parameters:
 
@@ -29,7 +31,7 @@ The **build** method on the plugin allows you to build Debian package files. The
 
 For more information on these parameters, consult the Debian package documentation here: https://www.debian.org/doc/manuals/debian-faq/ch-pkg_basics.en.html
 
-## Configuration Files
+### Configuration Files
 
 The **configuration** method defines a FileSet that specifies the configuration files for the package. It takes these parameters:
 
@@ -49,7 +51,7 @@ Here is an example of using this method:
 confFileSet(dir: "src/scripts", prefix: "etc/init.d", mode: 0x744, userName: "root", groupName: "root", includePatterns: [~/.+\.sh/], excludePatterns: [~/do-not-ship\.sh/])
 ```
 
-## Description
+### Description
 
 The **description** method sets the description of the package. It takes these parameters:
 
@@ -64,7 +66,7 @@ Here is an example of using this method:
 description(synopsis: "Short description", extended: "Long description of the package")
 ```
 
-## Directories
+### Directories
 
 The **directory** method includes an empty directory in the Debian package. It takes these parameters:
 
@@ -81,7 +83,7 @@ Here is an example of using this method:
 directory(name: "usr/local/logs", mode: 0x744, userName: "root", groupName: "root")
 ```
 
-## Maintainer
+### Maintainer
 
 The **maintainer** method defines the maintainer of the package. It takes these parameters:
 
@@ -96,7 +98,7 @@ Here is an example of using this method:
 maintainer(name: "Brian Pontarelli", email: "brian@inversoft.com")
 ```
 
-## Main Files
+### Main Files
 
 The **tarFileSet** method defines a FileSet that contains the main files of the Debian Package. It takes these parameters:
 
@@ -116,7 +118,7 @@ Here is an example of using this method:
 tarFileSet(dir: "build/classes/main", prefix: "usr/local/my-cool-package", mode: 0x744, userName: "root", groupName: "root", includePatterns: [~/.+\.class/], excludePatterns: [~/.+do-not-ship\.class/])
 ```
 
-## Version
+### Version
 
 The **version** method defines the version of the package. It takes these parameters:
 
@@ -132,7 +134,7 @@ version(upstream: "3.0.0", debian: "1")
 ```
 
 
-# Example
+## Example
 
 Here is a complete example of using this plugin to build a Debian package:
 
