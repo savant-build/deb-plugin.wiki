@@ -2,7 +2,10 @@
 
 The Savant Debian Package Management Plugin provides the ability to build Debian package files (.deb). The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-deb-plugin/index.html) for more information.
 
-**LATEST VERSION: 0.2.0**
+**LATEST VERSION: 0.3.0**
+
+**NOTE:** _The 0.3.0 version of this plugin is only compatible with Savant version 0.3.0 or higher. If you are running Savant version 0.2.x, use the 0.2.0 version of this plugin._
+
 
 ## Building a Debian Package
 
