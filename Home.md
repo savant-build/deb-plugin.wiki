@@ -1,6 +1,6 @@
 # Debian Package Plugin
 
-The Savant Debian Package Management Plugin provides the ability to build Debian package files (.deb). The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (https://inversoft.github.io/savant-deb-plugin/index.html) for more information.
+The Savant Debian Package Management Plugin provides the ability to build Debian package files (.deb). The features of the plugin are also the public methods of the plugin class so you can refer to the JavaDoc (http://www.inversoft.org/savant-deb-plugin/) for more information.
 
 **LATEST VERSION: 1.0.0**
 
